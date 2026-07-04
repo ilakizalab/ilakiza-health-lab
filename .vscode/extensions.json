@@ -1,0 +1,37 @@
+{
+  "recommendations": [
+    // TypeScript & React
+    "ms-vscode.vscode-typescript-next",
+    "dbaeumer.vscode-eslint",
+
+    // Biome — linter used in this project (replaces ESLint/Prettier)
+    "biomejs.biome",
+
+    // Tailwind CSS IntelliSense — autocomplete for Tailwind classes
+    "bradlc.vscode-tailwindcss",
+
+    // Path alias support (@/...)
+    "christian-kohler.path-intellisense",
+
+    // Supabase helper
+    "supabase.vscode-supabase-cli",
+
+    // File icons
+    "pkief.material-icon-theme",
+
+    // Colour highlighting for CSS / Tailwind
+    "naumovs.color-highlight",
+
+    // Bracket pair colorizer (built-in since VS Code 1.67 but useful as fallback)
+    "coenraads.bracket-pair-colorizer-2",
+
+    // Auto-rename paired HTML/JSX tags
+    "formulahendry.auto-rename-tag",
+
+    // Preview .env files with syntax highlighting
+    "mikestead.dotenv",
+
+    // Better JSON editing
+    "zainchen.json"
+  ]
+}
