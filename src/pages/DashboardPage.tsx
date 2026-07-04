@@ -34,7 +34,7 @@ import FinancialDebugPanel from '@/components/common/FinancialDebugPanel';
 import RevenueDetailSheet from '@/components/payments/RevenueDetailSheet';
 import {  canViewFinancials, canAccessBilling, canAccessPayments, canAccessExpenses,
   canAccessOrders, canAccessResults, canRegisterPatients, ROLE_LABELS, isAdmin,
-  canCreateTreatmentPayment,
+  isAdminOrBranchAdmin, canCreateTreatmentPayment,
 } from '@/lib/permissions';
 import {
   today as engineToday, yesterday as engineYesterday,
@@ -361,6 +361,36 @@ export default function DashboardPage() {
   });
 
   useEffect(() => { fetchAll(); fetchYearly(); fetchTreatmentStats(); }, [selectedBranchId, paymentVersion]);
+
+  // ── Supabase Realtime: auto-refresh when other devices make changes ──
+  useEffect(() => {
+    // Debounce rapid back-to-back events (e.g. bulk inserts) into one refresh
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        fetchAll();
+        fetchTreatmentStats();
+      }, 800);
+    };
+
+    const channel = supabase
+      .channel('dashboard-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'patients' },          refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'test_orders' },       refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bills' },             refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'treatment_payments'}, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'other_payments' },    refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'expenses' },          refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'injection_doses' },   refresh)
+      .subscribe();
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(channel);
+    };
+  // Re-subscribe when branch changes so filter stays correct
+  }, [selectedBranchId]);
 
   // ── Compute active date range for the daily report ────────────────
   const { drFrom, drTo } = (() => {
@@ -1143,8 +1173,8 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* ── Branch Selector (Super Admin only) ──────────────────── */}
-        {isAdmin(profile?.role) && branches.length > 1 && (
+        {/* ── Branch Selector (Admin: switch branches) ──────────────── */}
+        {isAdmin(profile?.role) && branches.length >= 1 && (
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
               <GitBranch className="w-4 h-4" />
@@ -1184,12 +1214,14 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* ── Branch label for non-admin (read-only, shows assigned branch) ── */}
-        {!isAdmin(profile?.role) && profile?.branch_id && selectedBranch && (
+        {/* ── Branch label for branch_admin and other non-super-admin roles ── */}
+        {!isAdmin(profile?.role) && isAdminOrBranchAdmin(profile?.role) && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <GitBranch className="w-4 h-4 shrink-0" />
             <span className="font-medium">Branch:</span>
-            <span className="font-semibold text-foreground">{selectedBranch.name}</span>
+            <span className="font-semibold text-foreground">
+              {selectedBranch?.name ?? branches.find(b => b.id === profile?.branch_id)?.name ?? 'Loading…'}
+            </span>
           </div>
         )}
 
