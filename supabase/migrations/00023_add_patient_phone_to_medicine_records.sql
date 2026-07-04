@@ -1,0 +1,1 @@
+ALTER TABLE medicine_records ADD COLUMN IF NOT EXISTS patient_phone text NULL;

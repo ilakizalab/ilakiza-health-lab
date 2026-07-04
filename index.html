@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary meta -->
+    <title>ILAKIZA HEALTH LAB</title>
+    <meta name="description" content="ILAKIZA HEALTH DIAGNOSTIC LABORATORY — Laboratory Information Management System" />
+    <meta name="application-name" content="ILAKIZA HEALTH LAB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Apple PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ILAKIZA LAB" />
+
+    <!-- Windows tile -->
+    <meta name="msapplication-TileColor" content="#005b60" />
+    <meta name="msapplication-TileImage" content="/favicon.png" />
+    <meta name="theme-color" content="#005b60" />
+
+    <!-- Manifest & icons -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Register Service Worker with update detection -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('/sw.js', { scope: '/' })
+            .then(function (reg) {
+              console.log('[SW] Registered, scope:', reg.scope);
+
+              /* Detect when a new SW version is waiting */
+              reg.addEventListener('updatefound', function () {
+                var newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', function () {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    window.dispatchEvent(new CustomEvent('sw-update-available', { detail: reg }));
+                  }
+                });
+              });
+
+              /* Check for updates every 60 s while app is open */
+              setInterval(function () { reg.update(); }, 60000);
+            })
+            .catch(function (err) {
+              console.warn('[SW] Registration failed:', err);
+            });
+
+          /* When a new SW takes control, reload ONCE to get fresh assets.
+             Guard with sessionStorage so we never loop. */
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (sessionStorage.getItem('sw-reloading')) return;
+            sessionStorage.setItem('sw-reloading', '1');
+            /* Small delay so the new SW has time to fully activate */
+            setTimeout(function () {
+              sessionStorage.removeItem('sw-reloading');
+              window.location.reload();
+            }, 300);
+          });
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

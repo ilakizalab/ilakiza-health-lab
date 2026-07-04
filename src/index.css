@@ -1,0 +1,227 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* ── Light mode: clean clinical white + vibrant teal ─────────── */
+    --background: 210 20% 97%;
+    --foreground: 215 28% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 13%;
+
+    /* Primary — true #0D9488 teal */
+    --primary: 173 79% 31%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary — soft teal tint */
+    --secondary: 173 40% 92%;
+    --secondary-foreground: 173 79% 22%;
+
+    /* Muted surfaces */
+    --muted: 210 20% 93%;
+    --muted-foreground: 215 16% 42%;
+
+    /* Accent — matches teal tint */
+    --accent: 173 40% 90%;
+    --accent-foreground: 173 79% 22%;
+
+    /* Destructive — warm red */
+    --destructive: 4 84% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 18% 86%;
+    --input: 215 18% 86%;
+    --ring: 173 79% 31%;
+
+    /* Chart palette */
+    --chart-1: 173 79% 31%;
+    --chart-2: 226 71% 40%;
+    --chart-3: 30 100% 50%;
+    --chart-4: 43 74% 50%;
+    --chart-5: 4 84% 47%;
+
+    /* Status */
+    --success: 142 72% 29%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 100% 47%;
+    --warning-foreground: 0 0% 100%;
+    --info: 226 71% 40%;
+    --info-foreground: 0 0% 100%;
+
+    /* ── Sidebar — light blue healthcare theme (#EAF4FF / #D6EBFF / #1E3A5F) */
+    --sidebar: 210 100% 95%;
+    --sidebar-background: 210 100% 95%;
+    --sidebar-foreground: 215 51% 24%;
+    --sidebar-primary: 173 72% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 100% 91%;
+    --sidebar-accent-foreground: 215 55% 16%;
+    --sidebar-border: 210 60% 86%;
+    --sidebar-ring: 173 72% 38%;
+  }
+
+  .dark {
+    --background: 215 28% 8%;
+    --foreground: 210 40% 96%;
+    --card: 215 28% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 215 28% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 173 72% 48%;
+    --primary-foreground: 174 100% 8%;
+    --secondary: 173 25% 18%;
+    --secondary-foreground: 173 72% 68%;
+    --muted: 215 20% 17%;
+    --muted-foreground: 215 16% 58%;
+    --accent: 173 25% 18%;
+    --accent-foreground: 173 72% 68%;
+    --destructive: 4 84% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 21%;
+    --input: 215 20% 21%;
+    --ring: 173 72% 48%;
+    --chart-1: 173 72% 48%;
+    --chart-2: 226 71% 55%;
+    --chart-3: 30 100% 60%;
+    --chart-4: 43 74% 60%;
+    --chart-5: 4 84% 60%;
+    --success: 142 72% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 100% 58%;
+    --warning-foreground: 0 0% 100%;
+    --info: 226 71% 58%;
+    --info-foreground: 0 0% 100%;
+    --sidebar: 215 28% 12%;
+    --sidebar-background: 215 28% 12%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 173 72% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 28% 19%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 215 20% 22%;
+    --sidebar-ring: 173 72% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  *::-webkit-scrollbar { width: 6px; background: transparent; }
+  *::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+
+  /* Reset all margins/padding so content starts at page top */
+  html, body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide chrome — sidebar, header, nav */
+  aside, header, nav { display: none !important; }
+
+  /* Remove app shell padding */
+  main, #root, .min-h-screen {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: unset !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* The printable report card: fit content naturally, no fixed size */
+  .print-report {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Prevent internal elements from forcing page breaks */
+  table {
+    page-break-inside: auto;
+    table-layout: fixed;
+    width: 100% !important;
+    word-wrap: break-word;
+  }
+  tr  { page-break-inside: avoid; break-inside: avoid; }
+  th, td { word-break: break-word; overflow-wrap: break-word; }
+
+  /* A4 portrait for single-patient report */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  /* A4 landscape for multi-column register (print-landscape class) */
+  .print-landscape { display: block !important; }
+}
+
+/* ── Orientation & Mobile Rotation Support ─────────────────────────────── */
+
+/* Use dynamic viewport units so content fills correctly on mobile when
+   the browser chrome (address bar) appears/disappears or device rotates. */
+html, body, #root {
+  height: 100%;
+}
+
+/* Landscape on small phones (short viewport height ≤ 500 px) */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Shrink mobile header so more content is visible */
+  header.lg\:hidden {
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+  }
+
+  /* Reduce main content vertical padding so content is not cropped */
+  main {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  /* Compact card headings in landscape-phone mode */
+  .card-header-compact {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+}
+
+/* Landscape tablets & desktops — allow tables to use extra width */
+@media (orientation: landscape) and (min-width: 768px) {
+  .overflow-x-auto table {
+    width: max-content;
+    min-width: 100%;
+  }
+}
+
+/* Ensure the root layout always fills the real visible area on mobile */
+.root-layout {
+  min-height: 100dvh;
+}
