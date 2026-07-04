@@ -1,3 +1,7 @@
+# Welcome to Your Miaoda Project
+Miaoda Application Link URL
+    URL:https://medo.dev/projects/app-c3dvfaf4775t
+
 # ILAKIZA HEALTH DIAGNOSTIC LABORATORY SYSTEM
 
 A full-featured **Laboratory Information Management System (LIMS)** built with React + TypeScript + Supabase.
